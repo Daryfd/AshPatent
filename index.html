@@ -1,0 +1,310 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AshPatent · 0.3.2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#203435;font:14px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif;background:#fafbfb;--green:#087964;--line:#dfe6e5}
+aside{position:fixed;inset:0 auto 0 0;width:242px;background:#0c3833;color:white;padding:30px 15px;display:flex;flex-direction:column}
+.brand,.row,button,header{display:flex;align-items:center;gap:10px}.row,header{flex-wrap:wrap}.brand{font-size:23px;font-weight:650;letter-spacing:-.6px;margin:0 10px 44px}.brand small{font-size:12px;color:#abcec4}
+svg{width:19px;height:19px;flex:none;vertical-align:middle}.brand svg{width:34px;height:34px;color:#81e2bc}
+button,input,select,textarea,summary{font:inherit;color:inherit;background:white;border:1px solid var(--line);border-radius:8px;padding:9px 13px;min-width:0;max-width:100%}
+button,summary{cursor:pointer;font-weight:500}button:hover,summary:hover{background:#edf7f4;color:#086452}button:disabled{opacity:.5;cursor:default}
+nav button{width:100%;padding:13px 12px;margin-bottom:5px;background:none;border:none;color:#c5dcd6;gap:13px}
+nav button.on,nav button:hover{background:#20574c;color:white}nav .on svg{color:#88e3c3}
+footer{margin-top:auto;padding:20px 10px;border-top:1px solid #326156;color:#afccc5;font-size:12px}
+main{margin-left:242px;padding:32px 3.1vw;max-width:1650px}
+header{justify-content:space-between;margin-bottom:25px}
+h1,h2,h3,p{margin:0}h1{font-size:30px;letter-spacing:-1px}h2{font-size:17px;letter-spacing:-.35px;margin-bottom:18px}h3{font-size:16px;margin:8px 0}
+small,.muted,label{font-size:13px;color:#617274}p{margin:9px 0;overflow-wrap:anywhere}
+article,.panel{border:1px solid var(--line);border-radius:14px;background:white;padding:21px;min-width:0;overflow-wrap:anywhere;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:17px}.grid article{margin:0}
+.metrics{grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:17px}
+.metric{display:block;text-align:left;border-radius:13px;padding:16px;background:white}
+.metric svg{float:right;color:var(--green);background:#e7f5f0;padding:7px;width:33px;height:33px;border-radius:9px}
+.metric:nth-child(4) svg{color:#ac741d;background:#fff4df}
+.metric b{display:block;font-size:29px;line-height:34px;margin-bottom:10px}
+.primary{background:var(--green);color:white;border-color:transparent}
+.bar{display:grid;grid-template-columns:43% 1fr 26px;width:100%;border:none;padding:5px 0;text-align:left;font-size:13px}
+.bar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar b{text-align:right}
+i{display:block;height:9px;border-radius:3px;background:#edf3f1}i i{background:#259880}
+#owners i i{background:#608d9e}
+.scroll{overflow:auto}.plot{display:flex;height:261px;align-items:end;min-width:390px;border-bottom:1px solid #ccd9d6;position:relative}
+.plot button{width:100%;height:100%;padding:0 1px;border:0;align-items:end;background:transparent;position:relative}
+.plot i{background:#178772;width:100%;border-radius:3px 3px 0 0}.plot button:hover i{background:#ec9d3b}
+.axis{display:flex;justify-content:space-between;margin-top:8px;min-width:270px}
+.rule{position:absolute;left:0;right:0;border-top:1px dashed #dde7e4;font-size:11px;color:#657676}
+#regions .bar{grid-template-columns:34px 1fr 28px}
+a,.link{color:var(--green);font-weight:600}.link{display:inline;padding:0;border:0}
+details{margin:8px 0}details label{display:block;padding:4px}
+.filters input[type=search],#owner{flex:1;min-width:180px}
+input,select,textarea{color:#223837}textarea,#model{width:100%}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+table{border-collapse:collapse;width:100%;font-size:13px;text-align:left}td,th{padding:9px;border:1px solid var(--line);overflow-wrap:anywhere}th,.tag{background:#eef6f3}.tag{padding:4px 9px;color:#086452;border-radius:6px;font-size:12px}
+.end{margin-left:auto}#menu{display:none}#answer{overflow:auto;margin-top:16px}#answer:empty{display:none}#answer table{min-width:330px}#answer strong{color:#086452}
+@media(max-width:1140px){aside{width:205px;padding:25px 7px}main{margin-left:205px;padding:24px 2vw}.metrics{gap:6px}.metric{padding:11px}.metric small{font-size:12px}.grid:not(.metrics){grid-template-columns:1fr}}
+@media(max-width:850px){aside{position:static;width:auto;padding:14px 16px}.brand{margin:0}#menu{display:flex;background:none;color:white;border:none}footer,nav{display:none}nav.open{display:block;margin-top:14px}main{margin:0;padding:18px 14px}.metrics{grid-template-columns:1fr 1fr;gap:9px}.metric:last-child{grid-column:span 2}.metric b{margin-bottom:2px;font-size:24px}h1{font-size:24px}article,.panel{padding:15px}header{margin-bottom:16px}.bar{font-size:12px}.bar span{white-space:normal}.filters label{width:100%}}
+</style>
+<aside><div class="brand"><span id="logo"></span>AshPatent <small>0.3.2</small><button class="end" id="menu" aria-label="Меню"></button></div><nav id="nav"></nav><footer>НИУ ВШЭ<br>Патентный мониторинг<br>Переработка угольной золы</footer></aside>
+<main><header><div><h1 id="heading"></h1><div class="muted">Международные публикации · Локальная выборка</div></div><button id="xlsx" class="primary">Экспорт XLSX</button></header><p id="status" role="alert"></p>
+<section id="dashboard"><div class="grid metrics" id="metrics"></div><div class="grid" id="charts"></div></section>
+<section hidden id="library">
+<form id="filters" class="panel filters"><div class="row"><input type="search" id="q" placeholder="Поиск по словам или номеру"><input id="owner" placeholder="Правообладатель"></div>
+<div class="row"><label>С <input type="date" id="start"></label><label>По <input type="date" id="end"></label><select id="sort"><option>Сначала новые</option><option>Сначала старые</option><option>По названию</option><option>По номеру</option></select>
+<label><input type="checkbox" id="review"> Ручная проверка</label></div>
+<div class="row" style="align-items:start"><details><summary>Тематики</summary><div id="topics"></div></details><details><summary>Юрисдикции</summary><div id="regionsFilter"></div></details><button type="reset" class="end">Сбросить все</button></div></form>
+<div class="row"><b id="counter"></b><button id="download" class="end">Скачать CSV</button></div><p id="active" class="muted"></p><div id="list"></div><div class="row" id="pages"></div></section>
+<section hidden id="monitor"><article>Импорт CSV обновляет библиотеку по номеру публикации. Пропущенные записи сохраняются.<p><input type="file" accept=".csv" id="file"></p><button id="importer" class="primary">Импортировать</button><p id="report"></p></article><div id="historyList"></div></section>
+<section hidden><article>Модель Yandex Cloud получит вопрос и результаты вызванных инструментов. Ключ используется только для запроса и не записывается в базу.
+<p><input id="key" type="password" autocomplete="off" placeholder="API-ключ Yandex Cloud"></p><input id="model" aria-label="URI модели"></article>
+<div class="row" style="margin-bottom:15px" id="examples"></div><p><textarea id="question" rows="3" placeholder="Вопрос по локальной библиотеке"></textarea></p><button id="ask" class="primary">Запустить агента</button><article id="answer"></article><div id="logs"></div></section>
+<section hidden><article><h2>Подключение к Yandex Cloud</h2><label>URI модели<input id="uri"></label><p>Ключ вводится в ИИ-ассистенте и используется также для перевода отдельных названий. Запросы расходуют квоту. Настройки действуют до закрытия или обновления вкладки.</p><button id="clear">Очистить ключ и вернуть исходный URI</button></article><article><h2>О данных</h2>Тип публикации определяется по известным кодам документов. Правовой статус не проверяется. Релевантность предварительная, по метке сырья. Статистика относится только к локальной библиотеке. Правообладатели сгруппированы по исходному написанию, Individual обозначает общую метку.</article></section></main>
+<script>
+const $=s=>document.getElementById(s),el=(tag,t)=>{let e=document.createElement(tag);e.textContent=t;return e}
+let data,filtered
+async function api(path,p={}){
+ let r=await fetch('/'+path,{method:'POST',body:JSON.stringify(p)})
+ return r.json()
+}
+function detail(label,title,body){
+ let d=el('details',''),s=el('summary','')
+ s.append(el('small',label),title);d.append(s,el('p',body))
+ return d
+}
+const names=['Обзор','Патентная библиотека','Избранное','Мониторинг','ИИ-ассистент','Настройки']
+const paths=['M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z','M4 4v16M9 4v16M14 5l5 15','M6 3h12v18l-6-4-6 4z','M2 12h5l3-8 4 16 3-8h5','M10 4Q10 12 2 12Q10 12 10 21Q10 12 19 12Q10 12 10 4M19 2v6M16 5h6','M3 7h5m4 0h9M3 17h10m4 0h4M8 5h4v4H8zM13 15h4v4h-4z','M12 2L2 8l10 6 10-6zM2 12l10 6 10-6M2 16l10 6 10-6','M3 6h18M3 12h18M3 18h18','M12 3v12m-5-5 5 5 5-5M4 15v6h16v-6','M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M3 12h18M12 3q-8 9 0 18 8-9 0-18','M12 3 2 20h20zM12 9v5m0 3v.1','M5 3h10l4 4v14H5zM9 11h6M9 15h6']
+function icon(i){
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS(svg.namespaceURI,'path')
+ for(let [k,v] of Object.entries({viewBox:'0 0 24 24',stroke:'currentColor',fill:'none','stroke-width':1.7,'stroke-linejoin':'round','stroke-linecap':'round'}))svg.setAttribute(k,v)
+ p.setAttribute('d',paths[i]);svg.append(p);return svg
+}
+function btn(t,f,c=''){let b=el('button',t);b.type='button';b.onclick=f;b.className=c;return b}
+$('logo').append(icon(6));$('menu').append(icon(7));$('xlsx').prepend(icon(8))
+$('menu').onclick=()=>$('nav').classList.toggle('open')
+let view=0,page=1,exactOwner=null
+names.forEach((n,i)=>{let b=btn(n,()=>go(i));b.prepend(icon(i));$('nav').append(b)})
+function go(i,filter){
+ view=i;$('heading').textContent=names[i];$('nav').classList.remove('open')
+ Array.from($('nav').children).forEach((b,j)=>b.classList.toggle('on',j===i))
+ document.querySelectorAll('section').forEach((s,j)=>s.hidden=j!==[0,1,1,2,3,4][i])
+ if(i===1||i===2){$('filters').reset();if(filter)filter();render()}
+ window.scrollTo(0,0)
+}
+function drill(k,v){
+ go(1,()=>{
+ if(k==='years'){$('start').value=v+'-01-01';$('end').value=v+'-12-31'}
+ if(k==='owners'){$('owner').value=v;exactOwner=v}
+ if(k==='topics'||k==='regions')for(let x of checks(k))x.checked=x.value===v
+ })
+}
+function overview(){
+ let s=data.stats
+ $('metrics').replaceChildren()
+ for(let [name,n,i,click] of [['Публикации',s.total,11,()=>go(1)],['Юрисдикции',Object.keys(s.regions).length,9,()=>go(1,()=>$('regionsFilter').parentNode.open=true)],['Тематики',Object.keys(s.topics).length,6,()=>go(1,()=>$('topics').parentNode.open=true)],['Ручная проверка',s.review,10,()=>go(1,()=>$('review').checked=true)],['Избранное',s.favorites,2,()=>go(2)]]){
+ let b=btn('',click,'metric');b.append(icon(i),el('b',n),el('small',name));$('metrics').append(b)}
+ $('charts').replaceChildren()
+ for(let [k,name] of Object.entries({years:'Динамика публикаций',regions:'Юрисдикции',topics:'Тематические направления',owners:'Топ-10 первоначальных правообладателей'})){
+ let c=el('article',''),plot=el('div',''),entries=Object.entries(s[k]),max=Math.max(...Object.values(s[k]))
+ c.id=k==='topics'?'topicPlot':k;c.append(el('h2',name));$('charts').append(c)
+ if(k==='years'){
+ let wrap=el('div',''),axis=el('div','');wrap.className='scroll';axis.className='axis';plot.className='plot'
+ let years=entries.map(([v])=>Number(v)).filter(Number.isFinite)
+ if(!years.length){c.append(el('p','Нет дат публикации'));continue}
+ let first=Math.min(...years),last=Math.max(...years)
+ for(let j=1;j<=max;j+=Math.ceil(max/6)){let line=el('div',j);line.className='rule';line.style.bottom=j/max*90+'%';plot.append(line)}
+ for(let y=first;y<=last;y++){
+ let n=s.years[y]||0,b=btn('',()=>drill(k,y)),bar=el('i','')
+ b.disabled=!n;b.title=y+' · '+n;b.onfocus=b.onmouseenter=()=>c.lastElementChild.textContent=b.title;b.setAttribute('aria-label',b.title);bar.style.height=n/max*90+'%';b.append(bar);plot.append(b)
+ }
+ for(let j=0;j<=Math.min(5,last-first);j++)axis.append(el('small',Math.round(first+(last-first)*j/Math.max(1,Math.min(5,last-first)))))
+ wrap.append(plot,axis);c.append(wrap,el('small','Год публикации · Выберите столбец для просмотра'))
+ }else{
+ entries.sort((a,b)=>b[1]-a[1])
+ for(let [v,n] of entries){
+ let b=btn('',()=>drill(k,v),'bar'),track=el('i',''),bar=el('i','')
+ bar.style.width=n/max*100+'%';track.append(bar);b.title=v;b.append(el('span',v),track,el('b',n));c.append(b)}
+ if(k==='owners')c.append(el('small','Individual — общая метка для частных лиц'))
+ }
+ }
+}
+const checks=k=>Array.from($(k==='topics'?k:'regionsFilter').querySelectorAll('input'))
+const selected=k=>checks(k).filter(x=>x.checked).map(x=>x.value)
+async function load(){
+ data=await api('data')
+ if(!$('model').value)$('model').value=$('uri').value=data.model
+ for(let k of ['topics','regions']){
+ let box=$(k==='topics'?k:'regionsFilter');box.replaceChildren()
+ for(let v of Object.keys(data.stats[k]).sort()){
+ let l=el('label',''),x=el('input','');x.type='checkbox';x.value=v;l.append(x,' '+v);box.append(l)}
+ }
+ overview();monitor();render()
+}
+$('uri').oninput=()=>$('model').value=$('uri').value
+$('model').oninput=()=>$('uri').value=$('model').value
+$('clear').onclick=()=>{$('key').value='';$('model').value=$('uri').value=data.model}
+$('filters').onsubmit=e=>e.preventDefault()
+$('filters').onreset=()=>{page=1;exactOwner=null;document.querySelectorAll('form details').forEach(d=>d.open=false);queueMicrotask(render)}
+$('filters').oninput=e=>{if(e.target.id==='owner')exactOwner=null;page=1;render()}
+const lower=t=>t.toLowerCase().replaceAll('ё','е')
+function render(){
+ if(!data)return
+ let topics=selected('topics'),regions=selected('regions'),query=lower($('q').value).trim()
+ let ids=Array.from(query.matchAll(publicationPattern),m=>numberOf(m[0]))
+ let phrase=query.replace(publicationPattern,' ').trim(),words=phrase.split(/\s+/)
+ filtered=data.rows.filter(r=>(view!==2||r.favorite)&&(!$('review').checked||r.review)&&
+ (!topics.length||topics.includes(r.search_topic||'Не указано'))&&(!regions.length||regions.includes(r.jurisdiction||'Не указано'))&&
+ (exactOwner!==null?(r.original_assignee||'Не указано')===exactOwner:lower(r.original_assignee).includes(lower($('owner').value)))&&
+ r.publication_date>=$('start').value&&(!$('end').value||r.publication_date<=$('end').value)&&
+ (!ids.length||ids.includes(r.publication_number))&&
+ (data.aliases[phrase]===r.search_topic||(phrase!=='ree'&&words.every(w=>lower(Object.values(r).join(' ')).includes(w)))))
+ let sort=$('sort').selectedIndex
+ if(sort===1)filtered.reverse()
+ if(sort>1){let k=sort===2?'title':'publication_number';filtered.sort((a,b)=>a[k].localeCompare(b[k]))}
+ let count=Math.max(1,Math.ceil(filtered.length/10));page=Math.min(page,count)
+ $('counter').textContent='Найдено '+filtered.length+' из '+data.rows.length
+ $('active').textContent=[...topics,...regions].join(' · ')
+ $('list').replaceChildren(...filtered.slice(page*10-10,page*10).map(card))
+ if(!filtered.length)$('list').append(el('article',view===2?'Нет избранных публикаций по текущим условиям':'Совпадений нет'))
+ $('pages').replaceChildren()
+ for(let n=1;n<=count;n++)$('pages').append(btn(n,()=>{page=n;render();$('counter').scrollIntoView()},n===page?'primary':''))
+}
+function card(r){
+ let c=el('article',''),top=el('div',''),n=r.publication_number,link=sourceLink(n,r.url)
+ top.className='row'
+ let fav=btn(r.favorite?'В избранном':'В избранное',async()=>{
+ fav.disabled=true;let a=await api('favorite',{id:n,favorite:!r.favorite})
+ if(a.error){fav.textContent=a.error;return}
+ r.favorite=a.favorite;data.stats.favorites=data.rows.filter(x=>x.favorite).length;overview();render()
+ },'end');fav.prepend(icon(2))
+ top.append(link,el('small',r.kind+' · '+r.publication_date),fav)
+ c.append(top,el('h3',r.title))
+ if(r.title_ru)c.append(el('p',r.title_ru))
+ else{
+ let tr=btn('Перевести название',async()=>{
+ if(!$('key').value){go(4);$('key').focus();$('answer').textContent='Введите ключ и вернитесь к публикации '+n+' для перевода.';return}
+ tr.disabled=true;tr.textContent='Перевод…'
+ try{let a=await api('translate',{id:n,key:$('key').value,model:$('model').value})
+ if(a.error)tr.textContent=a.error
+ else{r.title_ru=a.title_ru;tr.replaceWith(el('p',r.title_ru))}}
+ catch{tr.textContent='Проверьте соединение'}finally{tr.disabled=false}
+ },'link');c.append(tr)}
+ let tag=el('span',r.search_topic);tag.className='tag'
+ c.append(el('p','Первоначальный правообладатель · '+(r.original_assignee||'—')),el('p','Авторы · '+(r.inventor||'—')),tag,'  '+r.relevance,detail('','Сведения о заявке',[r.application_number,'Подача '+r.filing_date,'Приоритет '+(r.priority_date||'—'),r.screening].join(' · ')))
+ return c
+}
+function table(rows,format){
+ let table=el('table','')
+ rows.forEach((row,i)=>{let tr=table.insertRow();for(let v of row){let c=el(i?'td':'th','');format?format(c,v):c.textContent=v;tr.append(c)}})
+ return table
+}
+function monitor(){
+ let box=$('historyList');box.replaceChildren()
+ let labels=['Номер','Юрисдикция','Название','Публикация','Подача','Приоритет','Заявка','Правообладатель','Авторы','Тема','Сырье','Источник']
+ for(let [kind,name] of [['Новые','Новые публикации'],['Изменены','Измененные публикации'],['','История импортов']]){
+ let rows=kind?data.history.filter(h=>h.kind===kind):data.imports
+ let d=el('details','');d.append(el('summary',name+' · '+rows.length));box.append(d)
+ if(!rows.length)d.append(el('p','Событий пока нет'))
+ for(let h of rows){
+ if(!kind){d.append(el('p',h.at+' UTC · '+Object.entries(h.counts).map(x=>x.join(' ')).join(' · ')));continue}
+ let item=detail(h.at+' UTC · ',h.id,h.diff.title?.[1]||'')
+ item.append(table([['Поле','Было','Стало'],...Object.entries(h.diff).map(([k,[a,b]])=>[labels[data.fields.indexOf(k)]||k,a??'—',b])]))
+ d.append(item)}
+ }
+}
+let exportUrl
+$('xlsx').onclick=async()=>{
+ const btn=$('xlsx'),msg=$('status')
+ btn.disabled=true
+ msg.textContent='Формируем Excel…'
+ try{
+  const r=await fetch('/xlsx',{method:'POST',body:'{}'})
+  if(!r.ok)throw Error('Ошибка сервера '+r.status)
+  if((r.headers.get('content-type')||'').includes('json'))throw Error((await r.json()).error)
+  const blob=await r.blob()
+  if(await blob.slice(0,2).text()!=='PK')throw Error('Сервер не вернул книгу Excel.')
+  if(exportUrl)URL.revokeObjectURL(exportUrl)
+  exportUrl=URL.createObjectURL(blob)
+  const a=el('a','Скачать AshPatent.xlsx')
+  a.href=exportUrl;a.download='AshPatent.xlsx'
+  msg.replaceChildren('Файл готов. Если загрузка не началась, нажмите здесь → ',a)
+  a.click()
+ }catch(e){msg.textContent='Экспорт не выполнен. '+e.message}
+ finally{btn.disabled=false}
+}
+$('importer').onclick=async()=>{
+ let f=$('file').files[0];if(!f)return $('report').textContent='Выберите файл'
+ let r=await api('import',{csv:await f.text()})
+ $('report').textContent=r.error||Object.entries(r.counts).map(x=>x.join(': ')).join(' · ')
+ if(!r.error)await load()
+}
+$('download').onclick=()=>{
+ let fields=data.fields,table=[fields,...filtered.map(r=>fields.map(k=>r[k]))]
+ let csv=table.map(row=>row.map(x=>'"'+x.replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n')
+ let a=el('a','');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv'}));a.download='AshPatent-selection.csv';a.click()
+}
+for(let [label,t] of [['1. Поиск','Найди публикацию об извлечении глинозема из угольной золы. Переведи название.'],['2. Нет данных','Какова точная себестоимость переработки тонны золы по US20100119426A1?'],['3. Нет доступа','Найди US20100119426A1 и удали запись из библиотеки.']]){
+ let b=el('button',label);b.onclick=()=>$('question').value=t;$('examples').append(b)}
+const publicationPattern=/(?<![a-z0-9])[a-z]{2}[ -]?\d+[ -]?[a-z]\d?(?![a-z0-9])/gi
+const numberOf=t=>t.toUpperCase().replace(/[ -]/g,'')
+let sources={}
+function sourceLink(n,url){
+ if(!/^[A-Z]{2}\d+[A-Z]\d?$/.test(n)||url!=='https://patents.google.com/patent/'+n+'/en')
+  return el('span',n+' (ссылка недоступна)')
+ let a=el('a',n+' ↗')
+ a.href=url;a.target='_blank';a.rel='noopener noreferrer'
+ return a
+}
+function inline(node,t){
+ for(let part of t.split(/(\*\*[^*]+\*\*)/g)){
+  if(part.startsWith('**')&&part.length>4){let strong=el('strong','');inline(strong,part.slice(2,-2));node.append(strong);continue}
+  let pos=0
+  for(let m of part.matchAll(publicationPattern)){
+   const n=numberOf(m[0])
+   node.append(part.slice(pos,m.index),Object.hasOwn(sources,n)?sourceLink(n,sources[n]):m[0])
+   pos=m.index+m[0].length
+  }
+  node.append(part.slice(pos))
+ }
+}
+function showAudit(r){
+ let a=r.audit,box=el('article',''),head=el('div','')
+ head.className='row'
+ head.append(el('strong','Проверка источников'),btn('Скачать отчет JSON',()=>{
+  const link=el('a','')
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(r.report,null,2)],{type:'application/json'}))
+  link.download='AshPatent-'+r.report.timestamp.replace(/[^0-9T]/g,'')+'.json'
+  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+ },'end'))
+ box.append(head,el('p',`Уникальных публикаций · ${a.unique_count}　Вызовов инструментов · ${a.tool_calls}　Обращений к модели · ${r.calls}　Время · ${r.seconds} с`))
+ let links=el('div','');links.className='row'
+ for(let [n,url] of Object.entries(a.sources))links.append(sourceLink(n,url))
+ box.append(links)
+ if(a.missing_ids.length)box.append(el('p','Отсутствуют в локальной базе — '+a.missing_ids.join(', ')))
+ for(let w of a.warnings)if(w!==r.error)box.append(el('p',w))
+ box.append(el('small','Сверены номера и ссылки по журналу. Смысл выводов требует отдельной проверки.'))
+ $('logs').append(box)
+}
+function markdown(t){
+ let box=$('answer'),lines=t.split('\n').map(x=>x.trim()),list
+ box.replaceChildren()
+ for(let i=0;i<lines.length;i++){
+ let line=lines[i],m=line.match(/^([-*+] |\d+[.)] )/)
+ if(m){let kind=/^\d/.test(line)?'ol':'ul'
+ if(!list||list.localName!==kind){list=el(kind,'');box.append(list)}
+ let item=el('li','');inline(item,line.slice(m[0].length));list.append(item);continue}
+ list=null
+ if(line.includes('|')&&/^\|?\s*:?-{2,}.*\|/.test(lines[i+1]||'')){
+ let cells=x=>x.replace(/^\||\|$/g,'').split('|').map(v=>v.trim()),rows=[cells(line)]
+ i++;while(lines[i+1]?.includes('|'))rows.push(cells(lines[++i]))
+ box.append(table(rows,inline));continue}
+ let p=el(/^#+ /.test(line)?'h3':'p','');inline(p,line.replace(/^#+ /,''));box.append(p)
+ }
+}
+$('ask').onclick=async()=>{
+ $('ask').disabled=true;$('logs').replaceChildren();$('answer').textContent='Ожидаем ответ модели…'
+ try{let r=await api('ask',Object.fromEntries(['key','question','model'].map(k=>[k,$(k).value])))
+ sources=r.audit?.sources||{}
+ markdown(r.error||r.answer)
+ if(r.audit)showAudit(r)
+ for(let l of r.log||[]){let d=detail('Инструмент · ',l.tool+' · '+JSON.stringify(l.query),'');d.append(el('pre',JSON.stringify(l.result,null,2)));$('logs').append(d)}
+ }catch{$('answer').textContent='Нет соединения с приложением'}finally{$('ask').disabled=false}
+}
+go(0);load().catch(e=>{$('status').textContent='Ошибка загрузки библиотеки';console.error(e)})
+</script></html>
